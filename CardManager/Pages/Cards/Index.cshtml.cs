@@ -1,87 +1,26 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using CardManager.Data;
+using CardManager.Models;
 
-   using System.Collections.Generic;
+namespace CardManager.Pages.Cards
+{
+    public class IndexModel : PageModel
+    {
+        private readonly CardCollectionContext _context;
 
-   using System.Data.SqlClient;
+        public IList<Card> Cards { get; set; } = new List<Card>();
 
- 
+        public IndexModel(CardCollectionContext context)
+        {
+            _context = context;
+        }
 
-   public class CustomersModel : PageModel
-
-   {
-
-       public List<Customer> Customers { get; set; }
-
- 
-
-       public void OnGet()
-
-       {
-
-           Customers = new List<Customer>();
-
-           string connectionString = "Server=localhost;Database=Northwind;User Id=sa;Password=P@ssw0rd; ; TrustServerCertificate=True;";
-
-          
-
-           using (SqlConnection connection = new SqlConnection(connectionString))
-
-           {
-
-               connection.Open();
-
-               string sql = "SELECT CustomerID, CompanyName, ContactName, Country FROM Customers";
-
-               using (SqlCommand command = new SqlCommand(sql, connection))
-
-               {
-
-                   using (SqlDataReader reader = command.ExecuteReader())
-
-                   {
-
-                       while (reader.Read())
-
-                       {
-
-                           Customers.Add(new Customer
-
-                           {
-
-                               CustomerID = reader.GetString(0),
-
-                               CompanyName = reader.GetString(1),
-
-                               ContactName = reader.GetString(2),
-
-                               Country = reader.GetString(3)
-
-                           });
-
-                       }
-
-                   }
-
-               }
-
-           }
-
-       }
-
-   }
-
- 
-
-   public class Customer
-
-   {
-
-       public string CustomerID { get; set; }
-
-       public string CompanyName { get; set; }
-
-       public string ContactName { get; set; }
-
-       public string Country { get; set; }
-
-   }
+        public async Task OnGetAsync()
+        {
+            Cards = await _context.Cards.ToListAsync();
+        }
+    }
+}

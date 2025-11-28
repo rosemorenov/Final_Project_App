@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CardManager")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8285d51596d7df0b9bdb0ca77b406afbdb216763")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f910ef080d153a822c2ddf9a3a173a950d57be5a")]
 [assembly: System.Reflection.AssemblyProductAttribute("CardManager")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CardManager")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
