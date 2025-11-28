@@ -1,0 +1,20 @@
+@page "{id:int}"
+@model CardManager.Pages.Decks.RemoveCardModel
+
+<h1>Remove Card From Deck</h1>
+
+<h3>Are you sure you want to remove this card?</h3>
+
+<div class="alert alert-warning mt-3">
+    <p>
+        <strong>Card:</strong> @Model.DeckCard.Card.Name <br />
+        <strong>Set:</strong> @Model.DeckCard.Card.CardSet <br />
+        <strong>Quantity in Deck:</strong> @Model.DeckCard.Quantity <br />
+    </p>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="DeckCard.DeckCardId" />
+    <button type="submit" class="btn btn-danger">Remove</button>
+    <a asp-page="Details" asp-route-id="@Model.DeckCard.DeckId" class="btn btn-secondary">Cancel</a>
+</form>

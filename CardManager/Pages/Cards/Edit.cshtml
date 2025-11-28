@@ -1,0 +1,46 @@
+@page "{id:int}"
+@model CardManager.Pages.Cards.EditModel
+
+<h1>Edit Card</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Card.CardId" />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="Card.Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Set</label>
+        <input asp-for="Card.CardSet" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Rarity</label>
+        <input asp-for="Card.Rarity" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Type</label>
+        <input asp-for="Card.CardType" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Mana Cost</label>
+        <input asp-for="Card.ManaCost" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Value</label>
+        <input asp-for="Card.Value" class="form-control" type="number" step="0.01" />
+    </div>
+
+    <div class="mb-3">
+        <label>Quantity</label>
+        <input asp-for="Card.Quantity" class="form-control" type="number" min="0" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

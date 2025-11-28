@@ -1,0 +1,21 @@
+@page "{id:int}"
+@model CardManager.Pages.Decks.DeleteModel
+
+<h1>Delete Deck</h1>
+
+<h3>Are you sure you want to delete this deck?</h3>
+
+<div class="alert alert-danger mt-3">
+    <p>
+        <strong>Deck Name:</strong> @Model.Deck.DeckName <br />
+        <strong>Created:</strong> @Model.Deck.CreatedOn.ToShortDateString() <br />
+        <strong>Total Cards:</strong> @Model.Deck.DeckCards.Count
+    </p>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Deck.DeckId" />
+
+    <button type="submit" class="btn btn-danger">Delete Deck</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

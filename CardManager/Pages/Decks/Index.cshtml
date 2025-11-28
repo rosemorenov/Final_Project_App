@@ -1,0 +1,32 @@
+@page
+@model CardManager.Pages.Decks.IndexModel
+
+<h1>Your Decks</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create">Create New Deck</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Deck Name</th>
+            <th>Created On</th>
+            <th>Total Cards</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var deck in Model.Decks)
+        {
+            <tr>
+                <td>@deck.DeckName</td>
+                <td>@deck.CreatedOn.ToShortDateString()</td>
+                <td>@deck.DeckCards.Count</td>
+                <td>
+                    <a asp-page="Details" asp-route-id="@deck.DeckId">View</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

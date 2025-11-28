@@ -1,0 +1,47 @@
+@page
+@model CardManager.Pages.Cards.IndexModel
+
+<h1>Your Card Collection</h1>
+
+<p>
+    <a class="btn btn-primary" asp-page="Create">Add New Card</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Set</th>
+            <th>Rarity</th>
+            <th>Type</th>
+            <th>SubType</th>
+            <th>Power</th>
+            <th>Cost</th>
+            <th>Value</th>
+            <th>Qty</th>
+            <th> </th>
+        </tr>
+    </thead>
+<tbody>
+@foreach (var card in Model.Cards)
+{
+    <tr>
+        <td>@card.CardId</td>
+        <td>@card.Name</td>
+        <td>@card.CardSet</td>
+        <td>@card.Rarity</td>
+        <td>@card.ManaCost</td>
+        <td>@card.CardType</td>
+        <td>@card.SubType</td>
+        <td>@card.Power</td>
+        <td>@card.Value</td>
+        <td>@card.Quantity</td>
+        <td><img src="/images/@card.ImageFileName" alt="@card.Name" style="max-width: 300px;" /></td>
+        <td>
+            <a asp-page="Edit" asp-route-id="@card.CardId">Edit</a> |
+            <a asp-page="Delete" asp-route-id="@card.CardId">Delete</a>
+        </td>
+    </tr>
+}
+</tbody>
+</table>

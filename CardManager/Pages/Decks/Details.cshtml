@@ -1,0 +1,35 @@
+@page "{id:int}"
+@model CardManager.Pages.Decks.DetailsModel
+
+<h1>@Model.Deck.DeckName</h1>
+
+<p>
+    <a class="btn btn-success" asp-page="AddCard" asp-route-id="@Model.Deck.DeckId">Add Card to Deck</a>
+</p>
+
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Card Name</th>
+            <th>Set</th>
+            <th>Quantity</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model.Deck.DeckCards)
+        {
+            <tr>
+                <td>@item.Card.Name</td>
+                <td>@item.Card.CardSet</td>
+                <td>@item.Quantity</td>
+                <td>
+                    <a asp-page="RemoveCard" asp-route-id="@item.DeckCardId">Remove</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-page="Index" class="btn btn-secondary">Back to Decks</a>
